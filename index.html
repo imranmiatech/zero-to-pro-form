@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zero Fee — Application</title>
+<style>
+  /* Inline CSS - clean, semi-transparent panel layout */
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffffcc; /* semi-transparent card */
+    --accent:#28a745; /* green */
+    --muted:#666;
+    --maxw:980px;
+    --radius:12px;
+    --input-h:44px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  body{margin:0;background:linear-gradient(180deg,#eef2f6 0%,#ffffff 100%);color:#111;}
+  .wrap{max-width:var(--maxw);margin:36px auto;padding:20px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#2f80ed,#1fc8db);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+    box-shadow:0 8px 20px rgba(16,24,40,0.08);
+  }
+  .title h1{margin:0;font-size:20px}
+  .title p{margin:0;color:var(--muted);font-size:13px}
+  .cta-get{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(40,167,69,0.14)}
+  .get-anchor{display:inline-flex;align-items:center;gap:8px}
+  main{display:grid;grid-template-columns:1fr;gap:18px}
+  .panel{
+    background:var(--card);backdrop-filter:blur(6px);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(16,24,40,0.06);
+  }
+
+  /* Multi-step form layout */
+  .steps{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .step-pill{padding:8px 12px;border-radius:999px;background:#ffffff66;border:1px solid #eef2f2;font-size:13px;color:#333}
+  .step-pill.active{background:#fff;border-color:var(--accent);color:var(--accent);font-weight:700}
+
+  form{display:block}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:13px;color:#333;margin-bottom:6px}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="number"],select,input[type="date"],input[type="password"]{
+    width:100%;height:var(--input-h);padding:8px 12px;border-radius:8px;border:1px solid #dfe6ec;background:#fff;font-size:14px;box-sizing:border-box;
+  }
+  input[type="file"]{font-size:13px}
+  .muted{color:var(--muted);font-size:13px;margin-top:6px}
+  .controls{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+  button.btn{padding:10px 14px;border-radius:8px;border:none;background:#0b5cff;color:#fff;font-weight:600;cursor:pointer}
+  button.secondary{background:#fff;border:1px solid #d0d7df;color:#224;color:var(--muted);font-weight:700}
+  button.ghost{background:transparent;border:1px dashed #d3dbe2;color:var(--muted)}
+  .equipment-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .device{
+    border-radius:10px;padding:10px;width:220px;background:#fff;border:1px solid #e6eef6;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,0.03);
+  }
+  .device input{display:none}
+  .device .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .device h4{margin:0;font-size:16px}
+  .device p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .device.selected{border-color:var(--accent);box-shadow:0 10px 30px rgba(40,167,69,0.08)}
+  .uploads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .small{font-size:13px;color:var(--muted)}
+  .receipt{background:#f7fff6;border:1px solid #e6f8ea;padding:16px;border-radius:10px}
+  .hidden{display:none}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    .device{width:100%}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ZP</div>
+        <div class="title">
+          <h1>Zero Fee Pro — Application</h1>
+          <p>Apply to eliminate processing fees. Fast profile creation.</p>
+        </div>
+      </div>
+      <div>
+        <a class="get-anchor" href="#application">
+          <button class="cta-get" id="topGet">Get Started</button>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Intro panel -->
+      <section class="panel">
+        <h3 style="margin:0 0 8px 0">Zero Fee Pro — How it works</h3>
+        <p style="margin:0;color:var(--muted)">Create your profile in minutes. We'll contact you to finalize equipment, installation, and training.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #eef6f0">
+            <strong>NO OBLIGATIONS</strong>
+            <div class="small">Create a profile — implementation specialist will reach out.</div>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #fff8e6">
+            <strong>WHITE GLOVE INSTALL</strong>
+            <div class="small">Installation, training and supplies included.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Application panel -->
+      <section id="application" class="panel" aria-labelledby="application">
+        <div class="steps" id="stepPills">
+          <div class="step-pill active" data-step="0">Business</div>
+          <div class="step-pill" data-step="1">Owner</div>
+          <div class="step-pill" data-step="2">Bank & Uploads</div>
+          <div class="step-pill" data-step="3">Device & Review</div>
+        </div>
+
+        <form id="appForm" novalidate>
+          <!-- Step 0: Business -->
+          <div class="step" data-step="0">
+            <div class="grid">
+              <div class="full">
+                <label>Business Legal Name <small style="color:#c33">*</small></label>
+                <input id="businessLegalName" name="businessLegalName" type="text" required placeholder="e.g. Acme Bakery Ltd">
+              </div>
+
+              <div>
+                <label>DBA (Doing Business As)</label>
+                <input id="dba" name="dba" type="text" placeholder="Optional">
+              </div>
+
+              <div>
+                <label>Business Owner Name <small style="color:#c33">*</small></label>
+                <input id="businessOwnerName" name="businessOwnerName" type="text" required placeholder="Owner full name">
+              </div>
+
+              <div>
+                <label>Business Email <small style="color:#c33">*</small></label>
+                <input id="businessEmail" name="businessEmail" type="email" required placeholder="contact@business.com">
+              </div>
+
+              <div>
+                <label>Business Phone Number <small style="color:#c33">*</small></label>
+                <input id="businessPhone" name="businessPhone" type="tel" required placeholder="e.g. (555) 555-5555">
+              </div>
+
+              <div>
+                <label>Annual Visa/MC/Discover/Amex volume <small style="color:#c33">*</small></label>
+                <select id="annualVolume" name="annualVolume" required>
+                  <option value="">Select...</option>
+                  <option>$0 - $9,999 (New business)</option>
+                  <option>$10,000 - $99,999</option>
+                  <option>$100,000 - $249,999</option>
+                  <option>$250,000 - $499,999</option>
+                  <option>$500,000 - $999,999</option>
+                  <option>$1,000,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Business ZIP <small style="color:#c33">*</small></label>
+                <input id="businessZip" name="businessZip" type="text" required placeholder="ZIP">
+              </div>
+
+              <div>
+                <label>Year business started</label>
+                <input name="yearStarted" type="number" min="1900" max="2099" placeholder="YYYY">
+              </div>
+
+              <div>
+                <label>Average sale $</label>
+                <input name="averageSale" type="number" step="0.01" placeholder="e.g. 25.00">
+              </div>
+
+              <div class="full">
+                <label>Business entity type</label>
+                <select name="entityType">
+                  <option value="">Please select...</option>
+                  <option>Sole Prop</option>
+                  <option>Partnership</option>
+                  <option>LLC/LLP</option>
+                  <option>C Corp</option>
+                  <option>S Corp</option>
+                  <option>Govt. (Local/State/Federal)</option>
+                  <option>501 c/Tax Ex.</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Product / Service sold</label>
+                <select name="productType">
+                  <option value="">Please select...</option>
+                  <option>Quick service restaurant</option>
+                  <option>Full service restaurant</option>
+                  <option>Retail - storefront location</option>
+                  <option>Service</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="full">
+                <label>Business address line 1</label>
+                <input name="businessAddr1" type="text" placeholder="Street address">
+              </div>
+              <div>
+                <label>Business address line 2</label>
+                <input name="businessAddr2" type="text" placeholder="Suite, unit, etc.">
+              </div>
+              <div>
+                <label>City</label>
+                <input name="businessCity" type="text" placeholder="">
+              </div>
+              <div>
+                <label>State</label>
+                <select name="businessState">
+                  <option value="">Select state...</option>
+                  <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District Of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+                </select>
+              </div>
+              <div>
+                <label>Zip</label>
+                <input name="businessZip2" type="text">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 1: Owner -->
+          <div class="step hidden" data-step="1">
+            <h4 style="margin-top:0">Signer — Owner Information</h4>
+            <div class="grid">
+              <div>
+                <label>Business Ownership % <small style="color:#c33">*</small></label>
+                <input id="ownershipPct" name="ownershipPct" type="number" min="0" max="100" required placeholder="e.g. 50">
+              </div>
+              <div></div>
+
+              <div>
+                <label>Owner First Name <small style="color:#c33">*</small></label>
+                <input id="ownerFirst" name="ownerFirst" type="text" required>
+              </div>
+              <div>
+                <label>Owner Last Name <small style="color:#c33">*</small></label>
+                <input id="ownerLast" name="ownerLast" type="text" required>
+              </div>
+
+              <div>
+                <label>Title</label>
+                <select name="ownerTitle">
+                  <option value="">Select title...</option>
+                  <option>Owner</option>
+                  <option>Managing partner</option>
+                  <option>Responsible party</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Date of Birth <small style="color:#c33">*</small></label>
+                <input id="ownerDOB" name="ownerDOB" type="date" required>
+              </div>
+
+              <div>
+                <label>Owner Email</label>
+                <input name="ownerEmail" type="email" placeholder="">
+              </div>
+
+              <div>
+                <label>Owner Cell Phone</label>
+                <input name="ownerCell" type="tel" placeholder="">
+              </div>
+
+              <div class="full">
+                <label>Home address line 1</label>
+                <input name="homeAddr1" type="text">
+              </div>
+              <div>
+                <label>Home address line 2</label>
+                <input name="homeAddr2" type="text">
+              </div>
+              <div>
+                <label>Home city</label>
+                <input name="homeCity" type="text">
+              </div>
+              <div>
+                <label>Home state</label>
+                <select name="homeState">
+                  <option value="">Select state...</option>
+                  <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District Of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+                </select>
+              </div>
+              <div>
+                <label>Home zip</label>
+                <input name="homeZip" type="text">
+              </div>
+
+              <div class="full">
+                <label>SSN # (Social security number) <small style="color:#c33">*</small></label>
+                <input id="ssn" name="ssn" type="password" required placeholder="Enter SSN">
+                <div class="small">Used to validate identity (secure).</div>
+              </div>
+
+              <div class="full">
+                <label>Federal Tax ID</label>
+                <input name="fedTaxId" type="text" placeholder="EIN (if available)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Bank & Uploads -->
+          <div class="step hidden" data-step="2">
+            <h4 style="margin-top:0">Bank & Documents</h4>
+            <div class="grid">
+              <div>
+                <label>Bank Name <small style="color:#c33">*</small></label>
+                <input id="bankName" name="bankName" type="text" required>
+              </div>
+              <div>
+                <label>Account Number <small style="color:#c33">*</small></label>
+                <input id="acctNum" name="acctNum" type="text" required>
+              </div>
+              <div>
+                <label>Routing Number <small style="color:#c33">*</small></label>
+                <input id="routing" name="routing" type="text" required>
+              </div>
+
+              <div class="full uploads">
+                <div>
+                  <label>Voided Check or Bank Letter <small style="color:#c33">*</small></label>
+                  <input id="voided" name="voided" type="file" accept="image/*,application/pdf" required>
+                  <div class="small">Upload JPG/PNG/PDF. Max 10MB recommended.</div>
+                </div>
+                <div>
+                  <label>Driver's License (front) <small style="color:#c33">*</small></label>
+                  <input id="license" name="license" type="file" accept="image/*,application/pdf" required>
+                  <div class="small">Upload government ID for verification.</div>
+                </div>
+              </div>
+
+              <div class="full">
+                <label>Additional notes</label>
+                <input name="notes" type="text" placeholder="Anything else we should know?">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Device & Review -->
+          <div class="step hidden" data-step="3">
+            <h4 style="margin-top:0">Choose Device</h4>
+            <p class="small">Choose the device that best fits your business. Our rep will confirm equipment and pricing.</p>
+
+            <div class="equipment-list" role="list">
+              <label class="device" tabindex="0">
+                <input type="radio" name="device" value="Clover Flex" checked>
+                <div class="head">
+                  <h4>Clover Flex</h4>
+                  <div><strong>$49.99/mo</strong></div>
+                </div>
+                <p>Best for quick-service restaurants, retailers, services.</p>
+              </label>
+
+              <label class="device" tabindex="0">
+                <input type="radio" name="device" value="Clover Mini">
+                <div class="head">
+                  <h4>Clover Mini</h4>
+                  <div><strong>$59.99/mo</strong></div>
+                </div>
+                <p>Good for retailers, grocery, quick-service.</p>
+              </label>
+
+              <label class="device" tabindex="0">
+                <input type="radio" name="device" value="Clover Station">
+                <div class="head">
+                  <h4>Clover Station</h4>
+                  <div><strong>$99.99/mo</strong></div>
+                </div>
+                <p>Full service restaurants and appointment businesses.</p>
+              </label>
+
+              <label class="device" tabindex="0">
+                <input type="radio" name="device" value="Clover Station Duo">
+                <div class="head">
+                  <h4>Clover Station Duo</h4>
+                  <div><strong>$119.99/mo</strong></div>
+                </div>
+                <p>For retailers, counter-service restaurants, multi-terminal setups.</p>
+              </label>
+            </div>
+
+            <div style="margin-top:14px">
+              <label>
+                <input type="checkbox" name="agree" id="agree" required> I agree to the <a href="#" onclick="alert('Terms placeholder')">Terms of use</a> and <a href="#" onclick="alert('Privacy placeholder')">Privacy policy</a>.
+              </label>
+            </div>
+
+            <div style="margin-top:12px" class="full">
+              <h4 style="margin:0 0 8px 0">Review & Submit</h4>
+              <div class="small muted">Double-check the information before submitting. After submission you'll see a receipt and next-step instructions.</div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls">
+            <div>
+              <button type="button" class="btn secondary" id="prevBtn" disabled>Previous</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn ghost" id="saveDraft">Save Draft</button>
+              <button type="button" class="btn" id="nextBtn">Next</button>
+              <button type="submit" class="btn hidden" id="submitBtn">Submit Application</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Receipt (shown after successful submit) -->
+        <div id="receipt" class="panel hidden" style="margin-top:14px">
+          <div class="receipt">
+            <h3>Application Submitted</h3>
+            <p>Thank you! We have received your application and a confirmation email copy has been sent to the business email provided (simulated here).</p>
+            <p><strong>Next steps:</strong> An implementation specialist will contact you shortly to confirm equipment selection and schedule installation. You will receive an activation email with details.</p>
+            <div id="receiptSummary" style="margin-top:12px;font-size:14px"></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+<script>
+  // Multi-step logic + basic validation + UI interactions
+  (function(){
+    const form = document.getElementById('appForm');
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const pills = Array.from(document.querySelectorAll('.step-pill'));
+    let current = 0;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const receipt = document.getElementById('receipt');
+    const receiptSummary = document.getElementById('receiptSummary');
+    const topGet = document.getElementById('topGet');
+
+    function showStep(n){
+      steps.forEach((s, i) => {
+        s.classList.toggle('hidden', i !== n);
+      });
+      pills.forEach((p,i)=>p.classList.toggle('active', i===n));
+      prevBtn.disabled = n === 0;
+      nextBtn.classList.toggle('hidden', n === steps.length - 1);
+      submitBtn.classList.toggle('hidden', n !== steps.length - 1);
+      current = n;
+    }
+
+    function validateStep(n){
+      // Use HTML5 constraint validation for required fields in visible step
+      const stepEl = steps[n];
+      const requiredControls = Array.from(stepEl.querySelectorAll('[required]'));
+      for(const el of requiredControls){
+        // special-case file inputs: check files
+        if(el.type === 'file'){
+          if(!el.files || !el.files.length) return {ok:false, el};
+        } else {
+          if(!el.checkValidity()) return {ok:false, el};
+        }
+      }
+      return {ok:true};
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      const v = validateStep(current);
+      if(!v.ok){
+        v.el.focus();
+        v.el.scrollIntoView({behavior:'smooth', block:'center'});
+        alert('Please complete required fields on this step.');
+        return;
+      }
+      showStep(current+1);
+      window.scrollTo({top:document.getElementById('application').offsetTop - 20, behavior:'smooth'});
+    });
+
+    prevBtn.addEventListener('click', ()=> showStep(Math.max(0,current-1)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // final validation
+      for(let i=0;i<steps.length;i++){
+        const v = validateStep(i);
+        if(!v.ok){
+          showStep(i);
+          v.el.focus();
+          v.el.scrollIntoView({behavior:'smooth', block:'center'});
+          alert('Please complete required fields.');
+          return;
+        }
+      }
+
+      // collect form data (for receipt preview only) - do NOT store sensitive data insecurely in production
+      const data = new FormData(form);
+      const summary = [];
+      summary.push('<strong>Business:</strong> ' + (data.get('businessLegalName') || '—'));
+      summary.push('<strong>Business Email:</strong> ' + (data.get('businessEmail') || '—'));
+      summary.push('<strong>Phone:</strong> ' + (data.get('businessPhone') || '—'));
+      summary.push('<strong>Annual Volume:</strong> ' + (data.get('annualVolume') || '—'));
+      summary.push('<strong>Device:</strong> ' + (data.get('device') || 'Clover Flex'));
+      // don't show SSN or full account numbers in the receipt for security - only mask
+      const ssn = data.get('ssn') || '';
+      if(ssn){
+        summary.push('<strong>SSN (last 4):</strong> ' + ssn.toString().slice(-4).padStart(4,'*'));
+      }
+      const acct = data.get('acctNum') || '';
+      if(acct){
+        summary.push('<strong>Account (last 4):</strong> ' + acct.toString().slice(-4).padStart(4,'*'));
+      }
+
+      receiptSummary.innerHTML = '<div style="display:grid;gap:6px">'+summary.join('<br>')+'</div>';
+      receipt.classList.remove('hidden');
+      // show final message
+      window.scrollTo({top:receipt.offsetTop - 20, behavior:'smooth'});
+
+      // simulate server processing (in production: submit via fetch to backend)
+      console.log('Form submitted (simulation). FormData keys:');
+      for (const pair of data.entries()) {
+        console.log(pair[0]+':', pair[1]);
+      }
+
+      // disable form inputs to prevent resubmission
+      Array.from(form.elements).forEach(el=>el.disabled = true);
+      prevBtn.disabled = true; nextBtn.disabled = true; submitBtn.disabled = true;
+    });
+
+    // device selection click highlights
+    document.querySelectorAll('.device').forEach(label=>{
+      label.addEventListener('click', (ev)=>{
+        const input = label.querySelector('input');
+        if(input){ input.checked = true; }
+        document.querySelectorAll('.device').forEach(d=>d.classList.remove('selected'));
+        label.classList.add('selected');
+      });
+      // keyboard support
+      label.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          label.click();
+        }
+      });
+    });
+
+    // Save draft (client-side download of JSON)
+    document.getElementById('saveDraft').addEventListener('click', ()=>{
+      const fd = new FormData(form);
+      const out = {};
+      for(const [k,v] of fd.entries()){
+        if(v instanceof File){
+          out[k] = v.name ? ('(file) ' + v.name) : '';
+        } else out[k] = v;
+      }
+      const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'application-draft.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // jump from header Get Started button into application and focus
+    topGet.addEventListener('click', (e) => {
+      // rather than open new tab, just scroll to form
+      setTimeout(()=> {
+        document.getElementById('businessLegalName').focus();
+      }, 400);
+    });
+
+    // initial highlight for first device
+    document.querySelectorAll('.device')[0].classList.add('selected');
+
+    // clicking pills to navigate
+    pills.forEach(p=>{
+      p.addEventListener('click', ()=> showStep(Number(p.dataset.step)));
+    });
+
+    // start
+    showStep(0);
+  })();
+</script>
